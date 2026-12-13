@@ -1,0 +1,25 @@
+# Virtual environments & caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.superpowers/
+
+# Large downloaded/generated datasets & model checkpoints
+data/
+*.parquet
+*.pt
+*.pth
+*.ckpt
+*.tar.bz2
+*.zip
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.egg-info/
+dist/
+build/

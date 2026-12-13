@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "insider-dlc"
+version = "0.1.0"
+description = "Insider Threat Detection Using Behavioral Analytics and Deep Learning (DLC Assignment 1 on CMU CERT r4.2)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [
+  { name = "Denis Revenko" },
+  { name = "Alibek Zharmuhambetuly" },
+]
+dependencies = [
+  "numpy>=1.26,<3.0",
+  "pandas>=2.2,<3.0",
+  "pyarrow>=16.0",
+  "scipy>=1.13",
+  "scikit-learn>=1.5",
+  "lightgbm>=4.5",
+  "matplotlib>=3.9",
+  "seaborn>=0.13",
+  "jupyter>=1.1",
+  "nbconvert>=7.16",
+  "nbformat>=5.10",
+  "ipykernel>=6.29",
+  "pytest>=8.3",
+  "tqdm>=4.66",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
