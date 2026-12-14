@@ -1,0 +1,627 @@
+{
+  "false_negative": {
+    "user_id": "BSS0369",
+    "date": "2010-10-01",
+    "y_true": 1,
+    "scenario": 3,
+    "is_compromised_victim": false,
+    "role": "ITAdmin",
+    "department": "6 - Security",
+    "probabilities": {
+      "logreg": 0.000435,
+      "lightgbm": 0.002009,
+      "mlp": 0.005938
+    },
+    "predictions": {
+      "logreg": 0,
+      "lightgbm": 0,
+      "mlp": 0
+    },
+    "thresholds": {
+      "logreg": 0.191744,
+      "lightgbm": 0.067255,
+      "mlp": 0.676226
+    },
+    "features": {
+      "logon_count": 4.0,
+      "after_hours_logon_count": 3.0,
+      "non_home_pc_logon_count": 2.0,
+      "unique_pcs_logon": 3.0,
+      "usb_connect_count": 10.0,
+      "after_hours_usb_count": 6.0,
+      "file_copy_count": 4.0,
+      "file_exe_count": 0.0,
+      "email_sent_count": 10.0,
+      "email_external_count": 4.0,
+      "email_total_attachments": 6.0,
+      "is_new_pc_for_user": 0.0,
+      "is_first_usb_ever": 0.0,
+      "z_14d_after_hours_logon_count": 0.0,
+      "z_14d_usb_connect_count": 0.0,
+      "z_14d_file_copy_count": 0.0,
+      "z_14d_email_external_count": 0.0
+    }
+  },
+  "false_positive": {
+    "user_id": "JDC0030",
+    "date": "2011-03-16",
+    "y_true": 0,
+    "scenario": 0,
+    "is_compromised_victim": false,
+    "role": "AdministrativeAssistant",
+    "department": "6 - Security",
+    "probabilities": {
+      "logreg": 0.07448,
+      "lightgbm": 0.1878,
+      "mlp": 0.016971
+    },
+    "predictions": {
+      "logreg": 0,
+      "lightgbm": 1,
+      "mlp": 0
+    },
+    "thresholds": {
+      "logreg": 0.191744,
+      "lightgbm": 0.067255,
+      "mlp": 0.676226
+    },
+    "features": {
+      "logon_count": 2.0,
+      "after_hours_logon_count": 0.0,
+      "non_home_pc_logon_count": 0.0,
+      "unique_pcs_logon": 1.0,
+      "usb_connect_count": 1.0,
+      "after_hours_usb_count": 1.0,
+      "file_copy_count": 0.0,
+      "file_exe_count": 0.0,
+      "email_sent_count": 11.0,
+      "email_external_count": 9.0,
+      "email_total_attachments": 6.0,
+      "is_new_pc_for_user": 0.0,
+      "is_first_usb_ever": 0.0,
+      "z_14d_after_hours_logon_count": 0.0,
+      "z_14d_usb_connect_count": 1.0,
+      "z_14d_file_copy_count": 0.0,
+      "z_14d_email_external_count": 0.674
+    }
+  },
+  "mlp_vs_tree_disagreement": {
+    "user_id": "IKR0401",
+    "date": "2011-02-04",
+    "y_true": 1,
+    "scenario": 2,
+    "is_compromised_victim": false,
+    "role": "SoftwareEngineer",
+    "department": "2 - SoftwareManagement",
+    "probabilities": {
+      "logreg": 0.547201,
+      "lightgbm": 0.734338,
+      "mlp": 0.068186
+    },
+    "predictions": {
+      "logreg": 1,
+      "lightgbm": 1,
+      "mlp": 0
+    },
+    "thresholds": {
+      "logreg": 0.191744,
+      "lightgbm": 0.067255,
+      "mlp": 0.676226
+    },
+    "features": {
+      "logon_count": 1.0,
+      "after_hours_logon_count": 1.0,
+      "non_home_pc_logon_count": 0.0,
+      "unique_pcs_logon": 1.0,
+      "usb_connect_count": 2.0,
+      "after_hours_usb_count": 0.0,
+      "file_copy_count": 1.0,
+      "file_exe_count": 0.0,
+      "email_sent_count": 10.0,
+      "email_external_count": 6.0,
+      "email_total_attachments": 5.0,
+      "is_new_pc_for_user": 0.0,
+      "is_first_usb_ever": 0.0,
+      "z_14d_after_hours_logon_count": 0.5,
+      "z_14d_usb_connect_count": 0.0,
+      "z_14d_file_copy_count": 0.0,
+      "z_14d_email_external_count": 0.674
+    }
+  },
+  "disagreement_summary": {
+    "total_test_disagreements": 54,
+    "positive_disagreements": 19,
+    "mlp_catches_lgb_misses_on_insiders": 0,
+    "lgb_catches_mlp_misses_on_insiders": 19,
+    "mlp_fp_lgb_tn": 0,
+    "lgb_fp_mlp_tn": 35
+  },
+  "insider_trajectory": {
+    "user_id": "IKR0401",
+    "role": "SoftwareEngineer",
+    "scenario": 2,
+    "n_malicious_days": 15,
+    "first_malicious_date": "2010-12-29",
+    "last_malicious_date": "2011-02-17",
+    "thresholds": {
+      "logreg": 0.191744,
+      "lightgbm": 0.067255,
+      "mlp": 0.676226
+    },
+    "timeline": [
+      {
+        "date": "2010-12-20",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.46722,
+        "p_lightgbm": 0.05588,
+        "p_mlp": 0.03207,
+        "usb_connect_count": 4.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2010-12-21",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.14793,
+        "p_lightgbm": 0.0027,
+        "p_mlp": 0.00044,
+        "usb_connect_count": 3.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2010-12-22",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00012,
+        "p_lightgbm": 7e-05,
+        "p_mlp": 0.00025,
+        "usb_connect_count": 0.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2010-12-27",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00826,
+        "p_lightgbm": 0.00197,
+        "p_mlp": 0.00029,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2010-12-28",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.01803,
+        "p_lightgbm": 0.00228,
+        "p_mlp": 0.00258,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2010-12-29",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.99981,
+        "p_lightgbm": 0.97458,
+        "p_mlp": 0.90585,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2010-12-30",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00153,
+        "p_lightgbm": 0.00152,
+        "p_mlp": 0.00014,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-03",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.00066,
+        "p_lightgbm": 0.0005,
+        "p_mlp": 0.00044,
+        "usb_connect_count": 1.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-04",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.0018,
+        "p_lightgbm": 0.00077,
+        "p_mlp": 0.00027,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-05",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00194,
+        "p_lightgbm": 0.00098,
+        "p_mlp": 0.00034,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-06",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.71724,
+        "p_lightgbm": 0.6939,
+        "p_mlp": 0.32791,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-07",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.0002,
+        "p_lightgbm": 8e-05,
+        "p_mlp": 0.00024,
+        "usb_connect_count": 0.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-01-10",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00246,
+        "p_lightgbm": 0.00067,
+        "p_mlp": 0.00018,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-11",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00316,
+        "p_lightgbm": 0.00067,
+        "p_mlp": 0.00025,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-12",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.87131,
+        "p_lightgbm": 0.95955,
+        "p_mlp": 0.89543,
+        "usb_connect_count": 1.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-13",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.99959,
+        "p_lightgbm": 0.97248,
+        "p_mlp": 0.75362,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-14",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00351,
+        "p_lightgbm": 0.00113,
+        "p_mlp": 0.00057,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-17",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00224,
+        "p_lightgbm": 0.00127,
+        "p_mlp": 0.00258,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-01-18",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.96258,
+        "p_lightgbm": 0.95867,
+        "p_mlp": 0.89759,
+        "usb_connect_count": 1.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-01-19",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00018,
+        "p_lightgbm": 6e-05,
+        "p_mlp": 0.0001,
+        "usb_connect_count": 0.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-20",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00319,
+        "p_lightgbm": 0.00043,
+        "p_mlp": 0.00057,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-01-21",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00017,
+        "p_lightgbm": 7e-05,
+        "p_mlp": 0.00014,
+        "usb_connect_count": 0.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-24",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00201,
+        "p_lightgbm": 0.00085,
+        "p_mlp": 0.00047,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-25",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.93921,
+        "p_lightgbm": 0.86575,
+        "p_mlp": 0.77056,
+        "usb_connect_count": 7.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-01-26",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00249,
+        "p_lightgbm": 0.00064,
+        "p_mlp": 0.00017,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-27",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.02193,
+        "p_lightgbm": 0.00319,
+        "p_mlp": 0.0008,
+        "usb_connect_count": 3.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-28",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.56912,
+        "p_lightgbm": 0.61882,
+        "p_mlp": 0.35699,
+        "usb_connect_count": 5.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-01-31",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.18235,
+        "p_lightgbm": 0.86811,
+        "p_mlp": 0.71552,
+        "usb_connect_count": 6.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-01",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.01654,
+        "p_lightgbm": 0.00705,
+        "p_mlp": 0.00285,
+        "usb_connect_count": 4.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-02-02",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.28391,
+        "p_lightgbm": 0.90537,
+        "p_mlp": 0.58132,
+        "usb_connect_count": 6.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-03",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.03981,
+        "p_lightgbm": 0.86338,
+        "p_mlp": 0.56563,
+        "usb_connect_count": 6.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-04",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.5472,
+        "p_lightgbm": 0.73434,
+        "p_mlp": 0.06819,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-07",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.55425,
+        "p_lightgbm": 0.83267,
+        "p_mlp": 0.74632,
+        "usb_connect_count": 6.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-08",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00029,
+        "p_lightgbm": 0.00087,
+        "p_mlp": 0.00175,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-09",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.03993,
+        "p_lightgbm": 0.55838,
+        "p_mlp": 0.06204,
+        "usb_connect_count": 5.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-02-10",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00016,
+        "p_lightgbm": 7e-05,
+        "p_mlp": 0.00014,
+        "usb_connect_count": 0.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-11",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00106,
+        "p_lightgbm": 0.00085,
+        "p_mlp": 0.00011,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-02-14",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00119,
+        "p_lightgbm": 0.00191,
+        "p_mlp": 0.00129,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-15",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00338,
+        "p_lightgbm": 0.00245,
+        "p_mlp": 0.00048,
+        "usb_connect_count": 3.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-16",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00499,
+        "p_lightgbm": 0.00081,
+        "p_mlp": 0.00015,
+        "usb_connect_count": 3.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-02-17",
+        "y": 1,
+        "scenario": 2,
+        "p_logreg": 0.01588,
+        "p_lightgbm": 0.21877,
+        "p_mlp": 0.37485,
+        "usb_connect_count": 5.0,
+        "after_hours_logon_count": 0.0
+      },
+      {
+        "date": "2011-02-18",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00218,
+        "p_lightgbm": 0.00012,
+        "p_mlp": 0.002,
+        "usb_connect_count": 1.0,
+        "after_hours_logon_count": 1.0
+      },
+      {
+        "date": "2011-02-21",
+        "y": 0,
+        "scenario": 0,
+        "p_logreg": 0.00012,
+        "p_lightgbm": 0.00066,
+        "p_mlp": 0.00027,
+        "usb_connect_count": 2.0,
+        "after_hours_logon_count": 0.0
+      }
+    ]
+  },
+  "tree_catches_mlp_misses_example": {
+    "user_id": "IKR0401",
+    "date": "2011-02-04",
+    "y_true": 1,
+    "scenario": 2,
+    "is_compromised_victim": false,
+    "role": "SoftwareEngineer",
+    "department": "2 - SoftwareManagement",
+    "probabilities": {
+      "logreg": 0.547201,
+      "lightgbm": 0.734338,
+      "mlp": 0.068186
+    },
+    "predictions": {
+      "logreg": 1,
+      "lightgbm": 1,
+      "mlp": 0
+    },
+    "thresholds": {
+      "logreg": 0.191744,
+      "lightgbm": 0.067255,
+      "mlp": 0.676226
+    },
+    "features": {
+      "logon_count": 1.0,
+      "after_hours_logon_count": 1.0,
+      "non_home_pc_logon_count": 0.0,
+      "unique_pcs_logon": 1.0,
+      "usb_connect_count": 2.0,
+      "after_hours_usb_count": 0.0,
+      "file_copy_count": 1.0,
+      "file_exe_count": 0.0,
+      "email_sent_count": 10.0,
+      "email_external_count": 6.0,
+      "email_total_attachments": 5.0,
+      "is_new_pc_for_user": 0.0,
+      "is_first_usb_ever": 0.0,
+      "z_14d_after_hours_logon_count": 0.5,
+      "z_14d_usb_connect_count": 0.0,
+      "z_14d_file_copy_count": 0.0,
+      "z_14d_email_external_count": 0.674
+    }
+  }
+}

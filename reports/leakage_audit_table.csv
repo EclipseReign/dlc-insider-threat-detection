@@ -1,0 +1,77 @@
+field,source,decision,category,rationale
+id (event_id),logon/device/file/email,DROPPED,Identifier,"Unique raw event UUID; used only for raw duplicate-ID audit, zero behavioral generalization."
+user_id / employee_name / email_address,All sources / LDAP / psychometric,DROPPED (metadata only),Entity Identifier / Split Key,"Direct identity key; kept strictly as group-split key and error-forensics handle, never passed to models."
+pc / primary_pc_today,logon/device/file/email,DROPPED (abstracted causally),Host Identifier,Raw workstation IDs memorize users/incidents; replaced by strictly causal non_home_pc_* counts and is_new_pc_for_user.
+date / timestamp,All sources,DROPPED (metadata only),Temporal Ordering / Calendar Leakage,CERT r4.2 has zero incidents in 2010-01..05 and sparse tail in 2011-03..05; calendar date leaks synthetic injection schedule.
+prior_active_days (unbounded),Derived (audited & excluded),DROPPED (replaced by 14d capped ratio),Subtle Calendar Proxy,"~90% of users start on 2010-01-02; unbounded active-day count reconstructs calendar month. Replaced by min(prior_active_days, 14)/14."
+total_user_days / days_until_last_seen / next_month_LDAP,LDAP / Timeline (audited & excluded),DROPPED,Target / Termination Leakage,Insiders resign immediately post-attack in CERT r4.2; future presence or tenure catastrophically leaks the target.
+supervisor,LDAP,DROPPED,Subtle Target Proxy (Scenario 3),"All 10 Scenario 3 IT admins report to 2 supervisors (FAW0032, FBA0348); raw supervisor ID leaks Scenario 3 membership."
+file.content / filename (raw string),file.csv,DROPPED on CSV read,Privacy / Payload Constraint,Metadata-only privacy requirement; only extension-class counts (.doc/.pdf/.exe/.zip) and distinct extension counts retained.
+"email.content / raw to,cc,bcc,from addresses",email.csv,DROPPED on CSV read,Privacy / Payload Constraint,"Metadata-only privacy requirement; only recipient counts, external-domain (@dtaa.com vs non-@dtaa.com) counts, attachments, BCC, and byte size retained."
+http.csv (14.5 GB URL/HTML payloads),CERT r4.2,EXCLUDED (privacy + compute ceiling),Scope / Privacy Constraint,Violates metadata-only privacy and exceeds practical single-laptop CSV pipeline budget; observability ceiling quantified transparently in Part D.
+hist_med_14d_* / hist_mad_14d_* / hist_mean_30d_*,Auxiliary Parquet metadata,EXCLUDED from model matrix,Stress-Test Auxiliary,Saved strictly outside NUMERIC_FEATURES so Part D Stress-Test 2(b) can recompute physically consistent overtime-surge z-deviations and 30d ratios against fixed prior baselines.
+logon_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+logoff_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+after_hours_logon_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+night_logon_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+weekend_logon_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+unique_pcs_logon,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+non_home_pc_logon_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+first_logon_hour,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+last_activity_hour,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+active_span_hours,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+usb_connect_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+usb_disconnect_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+after_hours_usb_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+weekend_usb_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+usb_non_home_pc_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+file_copy_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+after_hours_file_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+weekend_file_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+unique_file_ext_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+file_doc_pdf_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+file_exe_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+file_zip_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+file_non_home_pc_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_sent_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+after_hours_email_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+weekend_email_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_total_recipients,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_max_recipients,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_external_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_external_recipient_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_bcc_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_total_attachments,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_external_with_attach_count,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_total_size_bytes,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+email_mean_size_bytes,logon/device/file/email metadata,RETAINED,Daily Behavioral Counter,Metadata-only daily count or timing metric; zero text content or raw entity IDs.
+after_hours_event_ratio,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+external_email_ratio,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+file_per_usb_ratio,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+usb_x_after_hours_flag,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+usb_x_file_x_after_hours_flag,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+is_new_pc_for_user,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+is_first_usb_ever,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+rolling_history_ratio,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+rolling_history_available,Derived (strictly causal),RETAINED,Cross-Source Interaction / Cold-Start,Causal cross-source ratio/novelty flag or 14-day bounded cold-start indicator (no calendar proxy).
+z_14d_logon_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_after_hours_logon_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_usb_connect_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_after_hours_usb_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_file_copy_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_email_sent_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_email_external_count,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_email_total_attachments,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_email_total_size_bytes,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+z_14d_unique_pcs_logon,Derived (shift(1) 14-day Median/MAD),RETAINED,Causal Rolling Deviation,"Strictly past [t-14, t-1] robust z-deviation per user; immune to future leakage."
+ratio_30d_usb_connect_count,Derived (shift(1) 30-day mean),RETAINED,Causal Long-Horizon Ratio,"Strictly past [t-30, t-1] activity ratio capturing sudden multi-week regime jumps."
+ratio_30d_file_copy_count,Derived (shift(1) 30-day mean),RETAINED,Causal Long-Horizon Ratio,"Strictly past [t-30, t-1] activity ratio capturing sudden multi-week regime jumps."
+ratio_30d_after_hours_logon_count,Derived (shift(1) 30-day mean),RETAINED,Causal Long-Horizon Ratio,"Strictly past [t-30, t-1] activity ratio capturing sudden multi-week regime jumps."
+O,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+C,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+E,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+A,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+N,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+role_is_it_admin,psychometric.csv / causal LDAP,RETAINED,Organizational & Psychometric Context,Onboarding Big Five traits + backward-joined monthly IT-admin role indicator.
+role,Causal monthly LDAP,RETAINED,Categorical Role / Department,Backward-joined monthly LDAP role/department; OneHotEncoder fitted strictly on Train.
+department,Causal monthly LDAP,RETAINED,Categorical Role / Department,Backward-joined monthly LDAP role/department; OneHotEncoder fitted strictly on Train.

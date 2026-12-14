@@ -6,6 +6,9 @@ __pycache__/
 .ipynb_checkpoints/
 .superpowers/
 
+# Local-only oral defence crib sheet (kept locally, excluded from GitHub)
+ORAL_DEFENSE_NOTES.md
+
 # Large downloaded/generated datasets & model checkpoints
 data/
 *.parquet
